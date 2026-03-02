@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+body, html { margin: 0; padding: 0; overflow: hidden; font-family: 'Poppins', sans-serif; background: #fff5f5; }
+.screen { position: fixed; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: 0.5s; background: #fff5f5; }
+.hidden { opacity: 0; pointer-events: none; visibility: hidden; display: none !important; }
+
+/* LOADING */
+.bar-bg { width: 250px; height: 15px; background: #eee; border-radius: 10px; overflow: hidden; margin: 15px 0; border: 2px solid #ffccd5; }
+#bar-fill { width: 0%; height: 100%; background: #ff4d6d; transition: 0.1s; }
+
+/* TOMBOL */
+.play-btn { padding: 15px 40px; font-size: 18px; font-weight: bold; color: white; background: #ff477e; border: 3px solid #333; border-radius: 50px; box-shadow: 0 5px 0 #333; cursor: pointer; }
+.play-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #333; }
+
+/* ROOM & FURNITURE */
+#room { position: relative; width: 100%; height: 80vh; background: #fffaf0; border-bottom: 15px solid #d4a373; }
+.obj { position: absolute; cursor: pointer; transition: 0.2s; box-shadow: 2px 2px 0 rgba(0,0,0,0.1); }
+
+.sofa { width: 100px; height: 50px; background: #ff8fa3; bottom: 40px; left: 20px; border-radius: 10px; }
+.table { width: 70px; height: 12px; background: #b08968; bottom: 40px; right: 30px; border-radius: 5px; }
+.cabinet { width: 50px; height: 90px; background: #7f5539; bottom: 40px; left: 140px; border-radius: 5px; }
+.vase { width: 25px; height: 35px; background: #ade8f4; bottom: 100px; left: 150px; border-radius: 5px; }
+.wall-clock { width: 40px; height: 40px; background: white; border: 3px solid #333; border-radius: 50%; top: 50px; left: 50%; transform: translateX(-50%); }
+
+/* HAMSTER CSS */
+#hamster-container { position: absolute; bottom: 30px; left: 10px; text-align: center; }
+#hamster { position: relative; width: 50px; height: 50px; animation: angry-shake 0.2s infinite; }
+.h-body { width: 45px; height: 40px; background: #f3d5b5; border-radius: 45%; border: 2px solid #d4a373; position: relative; }
+.ear-l, .ear-r { width: 15px; height: 15px; background: #d4a373; border-radius: 50%; position: absolute; top: -5px; }
+.ear-r { right: 5px; }
+.eyes { display: flex; justify-content: space-around; padding-top: 10px; }
+.dot { width: 5px; height: 5px; background: #333; border-radius: 50%; }
+.p-dot { width: 8px; height: 4px; background: #ffb3c1; border-radius: 50%; margin-top: 2px; }
+.nose { width: 4px; height: 3px; background: #ff758f; margin: 2px auto; }
+
+/* ANIMASI & UI */
+@keyframes angry-shake { 0% { transform: translate(0,0); } 50% { transform: translate(2px, 1px) rotate(2deg); } }
+@keyframes happy-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.ui { width: 90%; margin: 20px auto; }
+.mood-container { width: 100%; height: 15px; background: #eee; border-radius: 10px; border: 1px solid #ccc; overflow: hidden; }
+#mood-bar { width: 100%; height: 100%; background: #ff4d4d; transition: 0.3s; }
+
+/* COKLAT DRAG */
+#chocolate { font-size: 50px; position: fixed; bottom: 30px; right: 30px; z-index: 500; cursor: grab; }
+#bubble { background: white; padding: 5px 10px; border-radius: 15px; font-size: 12px; border: 1px solid #ddd; margin-bottom: 5px; }
+
+/* --- TAMBAHAN UNTUK ANIMASI PECAH & CLEAN UP --- */
+
+/* Menghilangkan highlight biru/hitam saat klik di HP (Hitbox) */
+.obj, #chocolate, button {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    user-select: none;
+}
+
+/* Partikel Serpihan */
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    z-index: 1000;
+    border-radius: 1px;
+}
+
+/* Pesan Akhir di Layar (Pengganti Alert) */
+#final-msg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px 30px;
+    border-radius: 20px;
+    color: #ff477e;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 2000;
+    border: 2px solid #ffccd5;
+    width: 80%;
+}
+/* GUNAKAN CSS LAMA KAMU DAN TAMBAHKAN/TIMPA BAGIAN INI */
+
+/* DETAIL FURNITURE BARU */
+.chair { width: 40px; height: 60px; background: #9c6644; bottom: 40px; left: 80px; border-radius: 5px; border-bottom: 5px solid #7f5539; }
+.chair::after { content: ''; position: absolute; top: -20px; left: 5px; width: 30px; height: 25px; background: #9c6644; border-radius: 5px; }
+
+.tv-set { width: 80px; height: 50px; background: #333; bottom: 130px; right: 20px; border: 4px solid #555; border-radius: 5px; }
+.tv-set::before { content: ''; position: absolute; width: 10px; height: 10px; background: #b08968; bottom: -14px; left: 35px; box-shadow: -20px 0 #b08968, 20px 0 #b08968; }
+
+.bookshelf { width: 60px; height: 120px; background: #b08968; bottom: 40px; right: 120px; border: 2px solid #7f5539; display: flex; flex-direction: column; justify-content: space-around; padding: 5px; }
+.bookshelf::after { content: '===='; color: #7f5539; font-size: 15px; text-align: center; }
+
+.vase-big { width: 30px; height: 50px; background: #90e0ef; bottom: 40px; left: 50%; border-radius: 50% 50% 10% 10%; border: 2px solid #00b4d8; }
+
+/* MODAL & BUTTONS */
+#choice-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.modal-content { background: white; padding: 30px; border-radius: 20px; text-align: center; width: 85%; border: 4px solid #ffccd5; }
+.btn-group { display: flex; gap: 10px; margin-top: 20px; }
+.btn-puas, .btn-belum { flex: 1; padding: 15px; border-radius: 10px; border: none; font-weight: bold; color: white; cursor: pointer; }
+.btn-puas { background: #6bcb77; }
+.btn-belum { background: #ff4d4d; }
+
+/* ANIMASI JALAN HAMSTER */
+.walking { animation: walk-wiggle 0.5s infinite linear !important; transition: left 3s linear; }
+@keyframes walk-wiggle {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(5deg) translateY(-5px); }
+}
+
+.sleeping { animation: none !important; filter: grayscale(0.5); }
+.sleeping::after { content: 'ZZZ...'; position: absolute; top: -30px; left: 10px; font-size: 12px; font-weight: bold; color: #aaa; animation: float 2s infinite; }
+@keyframes float { 0% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
+.sleeping::before {
+    content: '💧'; /* Simbol ingus/ngorok khas anime */
+    position: absolute;
+    right: 5px;
+    top: 15px;
+    font-size: 10px;
+    animation: snot-bubble 2s infinite;
+}
+
+@keyframes snot-bubble {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+}
+#snot {
+    position: absolute;
+    top: 15px;
+    right: 5px;
+    width: 12px;
+    height: 12px;
+    background: rgba(173, 232, 244, 0.7); /* Warna biru air transparan */
+    border: 1px solid white;
+    border-radius: 50%;
+    z-index: 10;
+    animation: snot-bubble 2.5s infinite ease-in-out;
+}
+
+@keyframes snot-bubble {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.8); opacity: 1; }
+}
+
+/* Sembunyikan gelembung kecuali kalau sedang tidur */
+.hidden { display: none !important; }

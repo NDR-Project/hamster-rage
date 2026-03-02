@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hamster Therapy Extreme 🐹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="sfx-break" src="break.mp3"></audio>
+
+    <audio id="sfx-clean" src="clean.mp3"></audio>
+
+    <audio id="sfx-lullaby" src="lullaby.mp3" loop></audio>
+    
+    <audio id="sfx-walk" src="walk.mp3" loop></audio>
+
+    <audio id="sfx-eat" src="eat.mp3"></audio>
+
+    <audio id="sfx-snore" src="snore.mp3" loop></audio>
+
+
+
+    <div id="loading" class="screen">
+        <div class="loader-box">
+            <h2>Merapikan Ruangan... 🧹</h2>
+            <div class="bar-bg"><div id="bar-fill"></div></div>
+            <p id="percent">0%</p>
+        </div>
+    </div>
+
+    <div id="start" class="screen hidden">
+        <div class="menu-box">
+            <h1 class="title">Hamster Rage 🐹💢</h1>
+            <p>Hancurin aja semuanya</p>
+            <button class="play-btn" onclick="goGame()">MULAI 🔨</button>
+        </div>
+    </div>
+
+    <div id="game" class="screen hidden">
+        <div class="ui">
+            <div id="quest-text" class="quest">Quest: Hancurkan Barang! 🔨</div>
+            <div class="mood-container"><div id="mood-bar"></div></div>
+        </div>
+
+        <div id="room">
+            <div class="obj sofa" onclick="destroy(this, event)"></div>
+            <div class="obj table" onclick="destroy(this, event)"><span></span></div>
+            <div class="obj cabinet" onclick="destroy(this, event)"><b></b><b></b></div>
+            <div class="obj wall-clock" onclick="destroy(this, event)"></div>
+            
+            <div class="obj chair" onclick="destroy(this, event)"></div>
+            <div class="obj tv-set" onclick="destroy(this, event)"></div>
+            <div class="obj bookshelf" onclick="destroy(this, event)"></div>
+            <div class="obj vase-big" onclick="destroy(this, event)"></div>
+            <div class="obj window-frame"></div> <div id="hamster-container">
+                <div id="hamster" onclick="pukpuk()">
+                    <div class="ear-l"></div><div class="ear-r"></div>
+                    <div class="h-body">
+                        <div class="eyes"><div class="dot"></div><div class="dot"></div></div>
+                        <div class="cheeks"><div class="p-dot"></div><div class="p-dot"></div></div>
+                        <div class="nose"></div>
+                    </div>
+                </div>
+                <div id="bubble" class="hidden">Mau Coklat.. 🥺</div>
+            </div>
+        </div>
+
+        <div id="choco-box" class="hidden">
+            <div id="chocolate" ontouchmove="dragChoco(event)">🍫</div>
+        </div>
+        
+        <div id="choice-modal" class="hidden">
+            <div class="modal-content">
+                <h3>Tugas selesai! Gimana perasaannya? ✨</h3>
+                <div class="btn-group">
+                    <button class="btn-puas" onclick="actionPuas()">Puas! 😊</button>
+                    <button class="btn-belum" onclick="actionBelum()">Belum Puas! 😤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="hamster" onclick="pukpuk()">
+    <div class="ear-l"></div><div class="ear-r"></div>
+    <div id="snot" class="hidden"></div> <div class="h-body">
+        <div class="eyes"><div class="dot"></div><div class="dot"></div></div>
+        <div class="cheeks"><div class="p-dot"></div><div class="p-dot"></div></div>
+        <div class="nose"></div>
+    </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
